@@ -1,0 +1,32 @@
+version: "2"
+
+linters:
+
+  default: all
+
+  disable:
+    - wsl
+    - wsl_v5
+    - ireturn
+    - nlreturn
+    - exhaustruct
+    - revive
+    - staticcheck
+    - wrapcheck
+
+  settings:
+
+    depguard:
+      rules:
+        main:
+          files:
+            - $all
+          allow:
+            - $gostd
+            - golang.org/x/tools/go/analysis
+            - github.com/takanoriyanagitani/go-import-checker-regexp
+          deny:
+            - pkg: unsafe
+
+    nolintlint:
+      require-specific: true
